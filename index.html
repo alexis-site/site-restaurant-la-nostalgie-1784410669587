@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant La Nostalgie à Jonchery | Cuisine généreuse et conviviale</title>
+    <meta name="description" content="Découvrez le Restaurant La Nostalgie à Jonchery (52). Une cuisine française chaleureuse, généreuse et conviviale. Repas sur place et vente à emporter. Note de 4,7/5.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Restaurant La Nostalgie à Jonchery | Cuisine généreuse et conviviale">
+    <meta property="og:description" content="Partagez un moment chaleureux autour d'une table réconfortante à Jonchery. Repas sur place et à emporter.">
+    <meta property="og:type" content="restaurant.restaurant">
+    <meta property="og:url" content="https://www.restaurantlanostalgie.fr">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #FAF6F0;
+            --bg-secondary: #F3ECE3;
+            --text-dark: #2B1B17;
+            --text-muted: #5C4A42;
+            --accent: #A63F2B;
+            --accent-hover: #8D3220;
+            --gold: #C5A059;
+            --white: #FFFFFF;
+            --overlay: rgba(43, 27, 23, 0.55);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-primary);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Utilities */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-dark);
+            border: 2px solid var(--text-dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-dark);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-white {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-outline-white:hover {
+            background-color: var(--white);
+            color: var(--text-dark);
+            transform: translateY(-2px);
+        }
+
+        .rating-stars {
+            color: var(--gold);
+            letter-spacing: 2px;
+            font-size: 1.2rem;
+        }
+
+        .section-title-wrapper {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-subtitle {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 16px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background-color: var(--gold);
+        }
+
+        /* Scroll Animation Wrapper */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 1. HEADER & NAVIGATION */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 24px 0;
+        }
+
+        header.scrolled {
+            background-color: var(--bg-primary);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .nav-container {
+            display: table;
+            width: 100%;
+        }
+
+        .brand-cell {
+            display: table-cell;
+            vertical-align: middle;
+            width: 250px;
+        }
+
+        .brand-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1;
+        }
+
+        header.scrolled .brand-title {
+            color: var(--text-dark);
+        }
+
+        .brand-subtitle {
+            font-size: 0.75rem;
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(255,255,255,0.8);
+            display: block;
+            margin-top: 4px;
+        }
+
+        header.scrolled .brand-subtitle {
+            color: var(--text-muted);
+        }
+
+        .nav-cell {
+            display: table-cell;
+            vertical-align: middle;
+            text-align: right;
+        }
+
+        .nav-menu {
+            display: inline-block;
+            list-style: none;
+            margin-right: 30px;
+        }
+
+        .nav-item {
+            display: inline-block;
+            margin-left: 24px;
+        }
+
+        .nav-link {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--white);
+            position: relative;
+            padding: 8px 0;
+        }
+
+        header.scrolled .nav-link {
+            color: var(--text-dark);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .header-btn-wrapper {
+            display: table-cell;
+            vertical-align: middle;
+            width: 180px;
+            text-align: right;
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background-color: var(--white);
+            margin: 6px 0;
+            transition: var(--transition);
+        }
+
+        header.scrolled .hamburger span {
+            background-color: var(--text-dark);
+        }
+
+        /* 2. HERO SECTION */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 650px;
+            background-image: linear-gradient(var(--overlay), var(--overlay)), url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: table;
+            width: 100%;
+        }
+
+        .hero-cell {
+            display: table-cell;
+            vertical-align: middle;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--white);
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 6px 18px;
+            margin-bottom: 24px;
+            border-radius: 30px;
+            background-color: rgba(0,0,0,0.2);
+        }
+
+        .hero-title {
+            font-size: 3.8rem;
+            color: var(--white);
+            max-width: 850px;
+            margin: 0 auto 24px auto;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.9);
+            max-width: 600px;
+            margin: 0 auto 36px auto;
+            font-weight: 300;
+        }
+
+        .hero-actions {
+            margin-bottom: 40px;
+        }
+
+        .hero-actions .btn {
+            margin: 0 10px;
+        }
+
+        .hero-meta {
+            display: inline-block;
+            background-color: rgba(43, 27, 23, 0.8);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            padding: 12px 24px;
+            border-radius: 4px;
+        }
+
+        .hero-meta-text {
+            color: var(--white);
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        /* 3. NOTRE PHILOSOPHIE */
+        .philosophy {
+            padding: 100px 0;
+            background-color: var(--bg-primary);
+        }
+
+        .grid-2 {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+        }
+
+        .col-cell {
+            display: table-cell;
+            vertical-align: middle;
+            width: 50%;
+        }
+
+        .philosophy-text-pad {
+            padding-right: 60px;
+        }
+
+        .philosophy h2 {
+            font-size: 2.5rem;
+            margin-bottom: 24px;
+            line-height: 1.3;
+        }
+
+        .philosophy p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .img-frame {
+            position: relative;
+            padding: 15px;
+            background-color: var(--white);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-radius: 4px;
+        }
+
+        .img-frame img {
+            width: 100%;
+            border-radius: 2px;
+        }
+
+        .img-frame::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            width: 40px;
+            height: 40px;
+            border-top: 2px solid var(--gold);
+            border-left: 2px solid var(--gold);
+        }
+
+        /* 4. À LA CARTE */
+        .menu-section {
+            padding: 100px 0;
+            background-color: var(--bg-secondary);
+        }
+
+        .menu-grid {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: separate;
+            border-spacing: 24px;
+            margin-bottom: 40px;
+        }
+
+        .menu-card-cell {
+            display: table-cell;
+            background-color: var(--white);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            vertical-align: top;
+            transition: var(--transition);
+        }
+
+        .menu-card-cell:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+
+        .menu-img-wrapper {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .menu-card-cell:hover .menu-img-wrapper img {
+            transform: scale(1.06);
+        }
+
+        .menu-details {
+            padding: 24px;
+        }
+
+        .menu-item-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .menu-item-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .menu-notice {
+            text-align: center;
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+
+        .menu-action-wrapper {
+            text-align: center;
+        }
+
+        /* 5. POINTS FORTS */
+        .features {
+            padding: 80px 0;
+            background-color: var(--text-dark);
+            color: var(--white);
+        }
+
+        .features-grid {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: separate;
+            border-spacing: 30px;
+        }
+
+        .feature-cell {
+            display: table-cell;
+            text-align: center;
+            vertical-align: top;
+            padding: 20px;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+
+        .feature-cell h3 {
+            color: var(--white);
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-cell p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+        }
+
+        /* 6. GALERIE */
+        .gallery-section {
+            padding: 100px 0;
+            background-color: var(--bg-primary);
+        }
+
+        .gallery-grid {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: separate;
+            border-spacing: 16px;
+        }
+
+        .gallery-row {
+            display: table-row;
+        }
+
+        .gallery-cell {
+            display: table-cell;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .gallery-cell img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(166, 63, 43, 0.7);
+            opacity: 0;
+            transition: var(--transition);
+            display: table;
+            text-align: center;
+        }
+
+        .gallery-overlay-inner {
+            display: table-cell;
+            vertical-align: middle;
+            color: var(--white);
+            font-size: 1.2rem;
+            font-family: var(--font-serif);
+        }
+
+        .gallery-cell:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-cell:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(43, 27, 23, 0.95);
+            z-index: 2000;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .lightbox.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 85%;
+            max-height: 80%;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 2px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: var(--white);
+            font-size: 2.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--white);
+            font-size: 3rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px 20px;
+            user-select: none;
+        }
+
+        .lightbox-prev { left: 20px; }
+        .lightbox-next { right: 20px; }
+
+        /* 7. AVIS CLIENTS & INFOS PRATIQUES */
+        .testimonials-section {
+            padding: 100px 0;
+            background-color: var(--bg-secondary);
+        }
+
+        .trust-banner {
+            background-color: var(--white);
+            border-radius: 4px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            margin-bottom: 50px;
+            display: table;
+            width: 100%;
+        }
+
+        .trust-item-cell {
+            display: table-cell;
+            text-align: center;
+            vertical-align: middle;
+            border-right: 1px solid var(--bg-secondary);
+            width: 25%;
+        }
+
+        .trust-item-cell:last-child {
+            border-right: none;
+        }
+
+        .trust-number {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1.2;
+        }
+
+        .trust-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .reviews-grid {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: separate;
+            border-spacing: 24px;
+        }
+
+        .review-card-cell {
+            display: table-cell;
+            background-color: var(--white);
+            padding: 36px;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            vertical-align: top;
+            position: relative;
+        }
+
+        .review-quote {
+            font-size: 1.05rem;
+            font-style: italic;
+            color: var(--text-dark);
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .review-author {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* 8. CONTACT & ITINÉRAIRE */
+        .contact-section {
+            padding: 100px 0;
+            background-color: var(--bg-primary);
+        }
+
+        .contact-layout {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+        }
+
+        .contact-info-cell {
+            display: table-cell;
+            width: 45%;
+            vertical-align: top;
+            padding-right: 50px;
+        }
+
+        .contact-map-cell {
+            display: table-cell;
+            width: 55%;
+            vertical-align: top;
+        }
+
+        .contact-detail-item {
+            margin-bottom: 30px;
+        }
+
+        .contact-detail-item h4 {
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .contact-detail-item p {
+            font-size: 1.1rem;
+            white-space: pre-line;
+        }
+
+        .contact-actions {
+            margin-top: 40px;
+        }
+
+        .contact-actions .btn {
+            margin-right: 12px;
+            margin-bottom: 12px;
+        }
+
+        /* Fallback Map Design */
+        .map-fallback {
+            background-color: var(--bg-secondary);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            border-radius: 4px;
+            height: 400px;
+            display: table;
+            width: 100%;
+            text-align: center;
+        }
+
+        .map-fallback-inner {
+            display: table-cell;
+            vertical-align: middle;
+            padding: 40px;
+        }
+
+        .map-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        /* 9. FOOTER */
+        footer {
+            background-color: #1F1310;
+            color: rgba(255,255,255,0.7);
+            padding: 60px 0 30px 0;
+            font-size: 0.95rem;
+            border-top: 2px solid var(--gold);
+        }
+
+        .footer-grid {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+            margin-bottom: 40px;
+        }
+
+        .footer-cell {
+            display: table-cell;
+            vertical-align: top;
+            padding-right: 20px;
+        }
+
+        .footer-cell h4 {
+            color: var(--white);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        /* RESPONSIVE DESIGN - TABLET & MOBILE FALLBACKS */
+        @media (max-width: 992px) {
+            .nav-menu, .header-btn-wrapper {
+                display: none;
+            }
+            .hamburger {
+                display: inline-block;
+            }
+            .nav-cell {
+                width: auto;
+            }
+
+            /* Mobile Navigation Active state */
+            .nav-menu.mobile-active {
+                display: block;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background-color: var(--text-dark);
+                z-index: 999;
+                padding-top: 100px;
+                text-align: center;
+                margin-right: 0;
+            }
+
+            .nav-menu.mobile-active .nav-item {
+                display: block;
+                margin: 24px 0;
+            }
+
+            .nav-menu.mobile-active .nav-link {
+                color: var(--white);
+                font-size: 1.3rem;
+            }
+
+            /* Grid updates */
+            .col-cell, .menu-card-cell, .gallery-cell, .trust-item-cell, .review-card-cell, .contact-info-cell, .contact-map-cell, .footer-cell {
+                display: block !important;
+                width: 100% !important;
+                padding-right: 0 !important;
+                margin-bottom: 24px !important;
+            }
+
+            .philosophy-text-pad {
+                padding-right: 0;
+            }
+
+            .menu-grid, .gallery-grid, .reviews-grid, .footer-grid, .contact-layout, .features-grid {
+                display: block !important;
+                border-spacing: 0 !important;
+            }
+
+            .gallery-row {
+                display: block !important;
+            }
+
+            .trust-banner {
+                display: block !important;
+                padding: 20px;
+            }
+
+            .trust-item-cell {
+                border-right: none !important;
+                border-bottom: 1px solid var(--bg-secondary);
+                padding: 16px 0 !important;
+            }
+
+            .trust-item-cell:last-child {
+                border-bottom: none !important;
+            }
+
+            .hero-title {
+                font-size: 2.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Restaurant La Nostalgie",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Lieu-dit Le, Route Départementale 619, Le Champ aux Moines",
+        "addressLocality": "Jonchery",
+        "postalCode": "52000",
+        "addressCountry": "FR"
+      },
+      "telephone": "+33351551795",
+      "priceRange": "20€-30€",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.7",
+        "reviewCount": "304"
+      }
+    }
+    </script>
+
+    <!-- 1. HEADER / NAVIGATION -->
+    <header id="main-header">
+        <div class="container">
+            <div class="nav-container">
+                <div class="brand-cell">
+                    <a href="#accueil">
+                        <span class="brand-title">La Nostalgie</span>
+                        <span class="brand-subtitle">Restaurant à Jonchery</span>
+                    </a>
+                </div>
+                
+                <div class="nav-cell">
+                    <button class="hamburger" id="menu-toggle" aria-label="Ouvrir le menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <ul class="nav-menu" id="nav-menu">
+                        <li class="nav-item"><a href="#accueil" class="nav-link">Accueil</a></li>
+                        <li class="nav-item"><a href="#philosophie" class="nav-link">Notre histoire</a></li>
+                        <li class="nav-item"><a href="#carte" class="nav-link">La carte</a></li>
+                        <li class="nav-item"><a href="#galerie" class="nav-link">Galerie</a></li>
+                        <li class="nav-item"><a href="#avis" class="nav-link">Avis</a></li>
+                        <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="header-btn-wrapper">
+                    <a href="tel:+33351551795" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.85rem;">Réserver une table</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="hero" id="accueil">
+        <div class="hero-cell">
+            <div class="container">
+                <span class="hero-badge">Une cuisine généreuse • Un moment à partager</span>
+                <h1 class="hero-title">Les bons souvenirs commencent souvent autour d'une table.</h1>
+                <p class="hero-subtitle">Bienvenue au Restaurant La Nostalgie, un lieu chaleureux où la cuisine généreuse et le plaisir de partager sont à l'honneur.</p>
+                
+                <div class="hero-actions">
+                    <a href="#carte" class="btn btn-primary">Découvrir la carte</a>
+                    <a href="tel:+33351551795" class="btn btn-outline-white">Nous appeler</a>
+                </div>
+
+                <div class="hero-meta">
+                    <div class="rating-stars">★★★★★</div>
+                    <div class="hero-meta-text">4,7/5 sur 304 avis</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SECTION INTRODUCTION / NOTRE PHILOSOPHIE -->
+    <section class="philosophy" id="philosophie">
+        <div class="container">
+            <div class="grid-2">
+                <div class="col-cell reveal">
+                    <div class="philosophy-text-pad">
+                        <span class="section-subtitle">Notre Philosophie</span>
+                        <h2>Une cuisine qui a le goût des bons moments</h2>
+                        <p>À La Nostalgie, nous croyons que les meilleurs repas sont ceux dont on se souvient. Une cuisine généreuse, des assiettes réconfortantes et le plaisir de prendre le temps de partager.</p>
+                        <a href="#contact" class="btn btn-secondary">Venir nous voir</a>
+                    </div>
+                </div>
+                <div class="col-cell reveal" style="padding-top: 20px;">
+                    <div class="img-frame">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=800" alt="Ambiance chaleureuse du restaurant">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SECTION À LA CARTE -->
+    <section class="menu-section" id="carte">
+        <div class="container">
+            <div class="section-title-wrapper reveal">
+                <span class="section-subtitle">Le Plaisir des Yeux</span>
+                <h2 class="section-title">Nos Plats Populaires</h2>
+            </div>
+
+            <div class="menu-grid">
+                <!-- Plat 1 -->
+                <div class="menu-card-cell reveal">
+                    <div class="menu-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&q=80&w=500" alt="Poulet Wellington">
+                    </div>
+                    <div class="menu-details">
+                        <h3 class="menu-item-title">Poulet Wellington</h3>
+                        <p class="menu-item-desc">Un classique généreux revisité, enveloppé dans sa pâte feuilletée dorée et croustillante.</p>
+                    </div>
+                </div>
+                <!-- Plat 2 -->
+                <div class="menu-card-cell reveal">
+                    <div class="menu-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&q=80&w=500" alt="Pâtes à la bolognaise">
+                    </div>
+                    <div class="menu-details">
+                        <h3 class="menu-item-title">Pâtes à la bolognaise</h3>
+                        <p class="menu-item-desc">Une sauce mijotée de longues heures pour retrouver le goût authentique et réconfortant des repas d'enfance.</p>
+                    </div>
+                </div>
+                <!-- Plat 3 -->
+                <div class="menu-card-cell reveal">
+                    <div class="menu-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&q=80&w=500" alt="Tarte Tatin">
+                    </div>
+                    <div class="menu-details">
+                        <h3 class="menu-item-title">Tarte Tatin</h3>
+                        <p class="menu-item-desc">De délicieuses pommes caramélisées fondantes sur une pâte croustillante, servie tiède.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-grid" style="max-width: 800px; margin: 0 auto 40px auto;">
+                <!-- Plat 4 -->
+                <div class="menu-card-cell reveal">
+                    <div class="menu-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?auto=format&fit=crop&q=80&w=500" alt="Mousse au chocolat maison">
+                    </div>
+                    <div class="menu-details">
+                        <h3 class="menu-item-title">Mousse au chocolat maison</h3>
+                        <p class="menu-item-desc">Une texture aérienne et un chocolat noir intense pour une note finale tout en douceur.</p>
+                    </div>
+                </div>
+                <!-- Plat 5 -->
+                <div class="menu-card-cell reveal">
+                    <div class="menu-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&q=80&w=500" alt="Tarte aux fruits rouges">
+                    </div>
+                    <div class="menu-details">
+                        <h3 class="menu-item-title">Tarte aux fruits rouges</h3>
+                        <p class="menu-item-desc">La fraîcheur acidulée des fruits de saison posés délicatement sur une crème pâtissière légère.</p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="menu-notice reveal">Une sélection de plats appréciés — découvrez notre carte sur place.</p>
+            
+            <div class="menu-action-wrapper reveal">
+                <a href="#contact" class="btn btn-primary">Voir la carte complète</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SECTION EXPÉRIENCE / POINTS FORTS -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-cell reveal">
+                    <div class="feature-icon">🍽️</div>
+                    <h3>Cuisine généreuse</h3>
+                    <p>Des assiettes pensées pour faire plaisir et raviver les souvenirs.</p>
+                </div>
+                <div class="feature-cell reveal">
+                    <div class="feature-icon">✨</div>
+                    <h3>Ambiance chaleureuse</h3>
+                    <p>Un cadre convivial parfait pour partager un bon moment en famille ou entre amis.</p>
+                </div>
+                <div class="feature-cell reveal">
+                    <div class="feature-icon">🛍️</div>
+                    <h3>Sur place ou à emporter</h3>
+                    <p>Profitez de votre repas préféré comme vous le souhaitez.</p>
+                </div>
+                <div class="feature-cell reveal">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Une adresse appréciée</h3>
+                    <p>Une note d'excellence de 4,7/5 selon environ 304 avis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SECTION GALERIE -->
+    <section class="gallery-section" id="galerie">
+        <div class="container">
+            <div class="section-title-wrapper reveal">
+                <span class="section-subtitle">Instants Saisis</span>
+                <h2 class="section-title">L'Ambiance en Images</h2>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-row">
+                    <div class="gallery-cell reveal" data-index="0">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=600" alt="Salle du restaurant">
+                        <div class="gallery-overlay"><div class="gallery-overlay-inner">La Salle</div></div>
+                    </div>
+                    <div class="gallery-cell reveal" data-index="1">
+                        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=600" alt="Table dressée">
+                        <div class="gallery-overlay"><div class="gallery-overlay-inner">La Table</div></div>
+                    </div>
+                    <div class="gallery-cell reveal" data-index="2">
+                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=600" alt="Plat gourmand">
+                        <div class="gallery-overlay"><div class="gallery-overlay-inner">Cuisine Généreuse</div></div>
+                    </div>
+                </div>
+                <div class="gallery-row">
+                    <div class="gallery-cell reveal" data-index="3">
+                        <img src="https://images.unsplash.com/photo-1574085733277-851d9d856a3a?auto=format&fit=crop&q=80&w=600" alt="Dessert raffiné">
+                        <div class="gallery-overlay"><div class="gallery-overlay-inner">Douceurs</div></div>
+                    </div>
+                    <div class="gallery-cell reveal" data-index="4">
+                        <img src="https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&q=80&w=600" alt="Détail culinaire & ambiance">
+                        <div class="gallery-overlay"><div class="gallery-overlay-inner">Ambiance</div></div>
+                    </div>
+                    <div class="gallery-cell reveal" data-index="5">
+                        <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&q=80&w=600" alt="Convivialité partagée">
+                        <div class="gallery-overlay"><div class="gallery-overlay-inner">Partage</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Element -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-label="Agrandissement image">
+        <button class="lightbox-close" id="lightbox-close" aria-label="Fermer">&times;</button>
+        <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Image précédente">&#8249;</button>
+        <div class="lightbox-content">
+            <img src="" id="lightbox-img" alt="">
+        </div>
+        <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Image suivante">&#8250;</button>
+    </div>
+
+    <!-- 7. SECTION AVIS CLIENTS & CONFIANCE -->
+    <section class="testimonials-section" id="avis">
+        <div class="container">
+            <div class="section-title-wrapper reveal">
+                <span class="section-subtitle">Témoignages</span>
+                <h2 class="section-title">Partagés par nos Clients</h2>
+            </div>
+
+            <!-- Trust / Pratiques Info -->
+            <div class="trust-banner reveal">
+                <div class="trust-item-cell">
+                    <div class="trust-number">4,7/5</div>
+                    <div class="trust-label">Note globale</div>
+                </div>
+                <div class="trust-item-cell">
+                    <div class="trust-number">304</div>
+                    <div class="trust-label">Avis Google</div>
+                </div>
+                <div class="trust-item-cell">
+                    <div class="trust-number">20-30€</div>
+                    <div class="trust-label">Budget moyen</div>
+                </div>
+                <div class="trust-item-cell">
+                    <div class="trust-number">Sur place / Emporter</div>
+                    <div class="trust-label">Services validés</div>
+                </div>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card-cell reveal">
+                    <div class="rating-stars" style="margin-bottom: 12px;">★★★★★</div>
+                    <p class="review-quote">"Excellent restaurant ! Nous sommes venus dîner à 4, avec 4 plats différents et tous étaient excellents. Des plats généreux, de très bons goûts et un service parfait."</p>
+                    <div class="review-author">— Laura Mauffré</div>
+                </div>
+                <div class="review-card-cell reveal">
+                    <div class="rating-stars" style="margin-bottom: 12px;">★★★★★</div>
+                    <p class="review-quote">"Très belle salle, bel accueil et un service sympathique."</p>
+                    <div class="review-author">— Dominique Piot</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;" class="reveal">
+                <a href="#contact" class="btn btn-secondary">Voir tous les avis sur place</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. SECTION CONTACT / VENIR NOUS VOIR -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-layout">
+                <div class="contact-info-cell reveal">
+                    <span class="section-subtitle">Nous retrouver</span>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 30px;">On se retrouve à table ?</h2>
+                    
+                    <div class="contact-detail-item">
+                        <h4>Notre Adresse</h4>
+                        <p>Lieu-dit Le, Route Départementale 619,<br>Le Champ aux Moines,<br>52000 Jonchery, France</p>
+                    </div>
+
+                    <div class="contact-detail-item">
+                        <h4>Téléphone</h4>
+                        <p>03 51 55 17 95</p>
+                    </div>
+
+                    <div class="contact-detail-item">
+                        <h4>Horaires</h4>
+                        <p style="font-style: italic;">Consultez nos horaires actuels avant votre venue.</p>
+                    </div>
+
+                    <div class="contact-actions">
+                        <a href="tel:+33351551795" class="btn btn-primary">Appeler le restaurant</a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Restaurant+La+Nostalgie+Route+Departementale+619+Jonchery" target="_blank" rel="noopener" class="btn btn-secondary">Obtenir l'itinéraire</a>
+                    </div>
+                </div>
+
+                <div class="contact-map-cell reveal">
+                    <!-- Fallback élégant de carte -->
+                    <div class="map-fallback">
+                        <div class="map-fallback-inner">
+                            <div class="map-icon">📍</div>
+                            <h3 style="margin-bottom: 12px; font-family: var(--font-sans); font-size: 1.2rem;">Plan d'accès interactif</h3>
+                            <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 0.95rem;">Retrouvez-nous facilement le long de la Route Départementale 619 au Champ aux Moines.</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Restaurant+La+Nostalgie+Route+Departementale+619+Jonchery" target="_blank" rel="noopener" class="btn btn-primary">Ouvrir Google Maps</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-cell">
+                    <h4 style="font-family: var(--font-serif); font-size: 1.5rem; color: var(--white); margin-bottom: 8px;">La Nostalgie</h4>
+                    <p style="color: rgba(255,255,255,0.5); font-size: 0.85rem; margin-bottom: 16px;">Restaurant à Jonchery</p>
+                    <p>Une cuisine réconfortante et généreuse pour des moments inoubliables partagés autour d'une bonne table.</p>
+                </div>
+                <div class="footer-cell" style="padding-left: 40px;">
+                    <h4>Liens Rapides</h4>
+                    <ul class="footer-links">
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#philosophie">Notre histoire</a></li>
+                        <li><a href="#carte">La carte</a></li>
+                        <li><a href="#galerie">Galerie</a></li>
+                        <li><a href="#avis">Avis</a></li>
+                    </ul>
+                </div>
+                <div class="footer-cell">
+                    <h4>Services & Contact</h4>
+                    <p style="margin-bottom: 12px;">📍 RD 619, 52000 Jonchery</p>
+                    <p style="margin-bottom: 16px;">📞 03 51 55 17 95</p>
+                    <span style="display: inline-block; padding: 4px 12px; background-color: rgba(255,255,255,0.1); border-radius: 4px; font-size: 0.8rem; color: var(--gold);">Repas sur place • Vente à emporter</span>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="year"></span> Restaurant La Nostalgie - Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 10. INTERACTIONS ET ANIMATIONS (JAVASCRIPT) -->
+    <script>
+        // 1. Sticky Header Animation
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // 2. Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        
+        menuToggle.addEventListener('click', function() {
+            navMenu.classList.toggle('mobile-active');
+            // Toggle hamburger cross animation states if needed
+            const spans = menuToggle.getElementsByTagName('span');
+            if(navMenu.classList.contains('mobile-active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(6px, 6px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        });
+
+        // Close menu on link click
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('mobile-active');
+                const spans = menuToggle.getElementsByTagName('span');
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            });
+        });
+
+        // 3. Reveal Elements on Scroll
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = function() {
+            for (let i = 0; i < revealElements.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = revealElements[i].getBoundingClientRect().top;
+                const elementVisible = 100;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    revealElements[i].classList.add('active');
+                }
+            }
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll); // Initial check
+
+        // 4. Lightbox Gallery
+        const galleryCells = document.querySelectorAll('.gallery-cell');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxClose = document.getElementById('lightbox-close');
+        const lightboxPrev = document.getElementById('lightbox-prev');
+        const lightboxNext = document.getElementById('lightbox-next');
+        
+        let currentIndex = 0;
+        const imagesList = [];
+        
+        // Collect all images paths
+        galleryCells.forEach((cell, idx) => {
+            const img = cell.querySelector('img');
+            imagesList.push({
+                src: img.getAttribute('src'),
+                alt: img.getAttribute('alt')
+            });
+            
+            cell.addEventListener('click', () => {
+                currentIndex = idx;
+                openLightbox();
+            });
+        });
+
+        function openLightbox() {
+            lightboxImg.setAttribute('src', imagesList[currentIndex].src);
+            lightboxImg.setAttribute('alt', imagesList[currentIndex].alt);
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden'; // block background scroll
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function showNextImage() {
+            currentIndex = (currentIndex + 1) % imagesList.length;
+            lightboxImg.setAttribute('src', imagesList[currentIndex].src);
+            lightboxImg.setAttribute('alt', imagesList[currentIndex].alt);
+        }
+
+        function showPrevImage() {
+            currentIndex = (currentIndex - 1 + imagesList.length) % imagesList.length;
+            lightboxImg.setAttribute('src', imagesList[currentIndex].src);
+            lightboxImg.setAttribute('alt', imagesList[currentIndex].alt);
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxNext.addEventListener('click', showNextImage);
+        lightboxPrev.addEventListener('click', showPrevImage);
+        
+        // Close on overlay click outside content
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', function(e) {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') showNextImage();
+            if (e.key === 'ArrowLeft') showPrevImage();
+        });
+
+        // 5. Dynamic Footer Copyright Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
